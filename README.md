@@ -36,18 +36,16 @@ If you only have 3.13+, install 3.12 ([python.org](https://www.python.org/downlo
 
 ### Clone
 
-Replace the URL with this repo’s GitHub address:
-
 ```bash
-git clone https://github.com/<YOUR_USERNAME>/live-event-demo.git
-cd live-event-demo
+git clone https://github.com/couder-04/fun_demo.git
+cd fun_demo
 ```
 
 SSH:
 
 ```bash
-git clone git@github.com:<YOUR_USERNAME>/live-event-demo.git
-cd live-event-demo
+git clone git@github.com:couder-04/fun_demo.git
+cd fun_demo
 ```
 
 ### Virtualenv and packages

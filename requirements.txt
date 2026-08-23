@@ -1,0 +1,14 @@
+# Pinned for a live-event laptop. Prefer these exact versions when rehearsing
+# so demo-day installs match what you tested.
+#
+# Python 3.10–3.12 only (create the venv with python3.12, not the Homebrew 3.14 `python3`).
+ultralytics==8.4.126
+opencv-python==4.10.0.84
+sounddevice==0.5.5
+numpy==1.26.4
+faster-whisper==1.2.1
+requests==2.32.3
+pygame==2.6.1
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+python-multipart==0.0.20

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.DS_Store
+yolov8*.pt
+*.pt
+*.onnx
+history/images/
+history/table.json
+history/gallery.html

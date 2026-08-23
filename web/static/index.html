@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Event Demos</title>
+  <link rel="stylesheet" href="/static/css/app.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23080c16'/><circle cx='8' cy='8' r='4' fill='%23f5c518'/></svg>" />
+</head>
+<body>
+  <div id="screen-menu" class="screen">
+    <header class="menu-header">
+      <h1>LIVE EVENT DEMOS</h1>
+      <p class="menu-sub">Press <kbd>1</kbd> or <kbd>2</kbd> &nbsp;·&nbsp; <kbd>F</kbd> fullscreen &nbsp;·&nbsp; <kbd>ESC</kbd> back</p>
+    </header>
+    <div class="cards">
+      <button class="card" data-go="a" type="button">
+        <span class="card-key">1</span>
+        <span class="card-title">Lucky Student Selector</span>
+        <span class="card-sub">Webcam &nbsp;·&nbsp; YOLOv8 &nbsp;·&nbsp; live tracking</span>
+      </button>
+      <button class="card" data-go="b" type="button">
+        <span class="card-key">2</span>
+        <span class="card-title">Speech to Image</span>
+        <span class="card-sub">Mic &nbsp;·&nbsp; Whisper &nbsp;·&nbsp; image model</span>
+      </button>
+    </div>
+    <div class="menu-status" id="menu-status">Loading models…</div>
+    <p class="menu-foot">Allow camera + mic when Chrome asks &nbsp;·&nbsp; HDMI to the TV &nbsp;·&nbsp; keep this laptop on the podium</p>
+  </div>
+
+  <div id="screen-a" class="screen hidden">
+    <div class="stage">
+      <video id="a-video" autoplay playsinline muted></video>
+      <canvas id="a-canvas"></canvas>
+    </div>
+    <div class="hud" id="a-count">PEOPLE&nbsp;&nbsp;0</div>
+    <div class="banner" id="a-banner"></div>
+    <div class="lost" id="a-lost" hidden>still tracking...</div>
+    <div class="error-panel hidden" id="a-error"></div>
+    <div class="op-bar">
+      <select id="a-camera" class="device" title="Camera"></select>
+      <button type="button" id="a-scan">Scan (S)</button>
+      <button type="button" id="a-reset">New winner (R)</button>
+      <button type="button" data-back>Menu (ESC)</button>
+      <button type="button" data-full>Fullscreen (F)</button>
+    </div>
+  </div>
+
+  <div id="screen-b" class="screen hidden">
+    <div id="b-wait" class="b-panel">
+      <h2>PRESS SPACEBAR TO SPEAK</h2>
+      <p class="muted" id="b-wait-sub">We'll record 6 seconds &nbsp;·&nbsp; then paint what you said</p>
+    </div>
+    <div id="b-recording" class="b-panel hidden">
+      <div class="rec-dot"></div>
+      <h3 class="rec-title">RECORDING</h3>
+      <div class="count" id="b-count">6</div>
+      <canvas id="b-wave" class="wave"></canvas>
+      <p class="muted">Speak clearly toward the mic</p>
+    </div>
+    <div id="b-transcribing" class="b-panel hidden">
+      <div class="spinner"></div>
+      <h3>TRANSCRIBING…</h3>
+      <p class="muted">Turning your voice into words</p>
+    </div>
+    <div id="b-text" class="b-panel hidden">
+      <p class="gold-label">YOU SAID</p>
+      <blockquote id="b-transcript"></blockquote>
+    </div>
+    <div id="b-generating" class="b-panel hidden">
+      <canvas id="b-reveal"></canvas>
+      <p class="gold-label" id="b-gen-label">RENDERING…</p>
+      <p class="muted" id="b-gen-prompt"></p>
+      <p class="muted hint" id="b-skip" hidden>SPACE &nbsp;·&nbsp; skip to the photo</p>
+    </div>
+    <div id="b-image" class="b-panel hidden">
+      <img id="b-result" alt="Generated image" />
+      <p class="gold-label" id="b-fallback-msg" hidden></p>
+      <p id="b-caption"></p>
+      <p class="muted hint">SPACEBAR &nbsp;·&nbsp; go again</p>
+    </div>
+    <div class="error-panel hidden" id="b-error"></div>
+    <div class="op-bar">
+      <select id="b-mic" class="device" title="Microphone"></select>
+      <button type="button" id="b-speak">Speak (Space)</button>
+      <button type="button" data-back>Menu (ESC)</button>
+      <button type="button" data-full>Fullscreen (F)</button>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/demo-a.js"></script>
+  <script src="/static/js/demo-b.js"></script>
+</body>
+</html>

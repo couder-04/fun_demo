@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/banner.svg" width="100%" alt="Live Event Demos: Pick a student, paint a spoken idea" /></p>
+
 # Live Event Demos
 
 Two stage-ready Python demos for a laptop driving a big TV over HDMI, with a USB webcam and USB mic.
